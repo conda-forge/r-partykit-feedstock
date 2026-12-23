@@ -1,4 +1,4 @@
-{% set version = "1.2-29" %}
+{% set version = "1.3-2" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
@@ -9,10 +9,10 @@ source:
   url:
     - {{ cran_mirror }}/src/contrib/partykit_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/partykit/partykit_{{ version }}.tar.gz
-  sha256: 9b6a6f795262f0aa60aff7bfdf1f41aa819f6bc6d3d35219cef672aa5312a2a9
+  sha256: 85de42daacb3b16c78fce93a665898a406a47513fd5653d05720d18938e68a2e
 
 build:
-  number: 1
+  number: 0
   rpaths:
     - lib/R/lib/
     - lib/
@@ -29,6 +29,7 @@ requirements:
     - r-libcoin                  # [build_platform != target_platform]
     - r-mvtnorm                  # [build_platform != target_platform]
     - r-rpart                    # [build_platform != target_platform]
+    - r-strucchange              # [build_platform != target_platform]
     - r-survival                 # [build_platform != target_platform]
     - {{ compiler('c') }}        # [not win]
     - {{ stdlib("c") }}          # [not win]
@@ -46,6 +47,7 @@ requirements:
     - r-libcoin >=1.0_0
     - r-mvtnorm
     - r-rpart >=4.1_11
+    - r-strucchange
     - r-survival
   run:
     - r-base
@@ -54,6 +56,7 @@ requirements:
     - r-libcoin >=1.0_0
     - r-mvtnorm
     - r-rpart >=4.1_11
+    - r-strucchange
     - r-survival
 
 test:
